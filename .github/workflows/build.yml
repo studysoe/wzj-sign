@@ -22,14 +22,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Accept Android SDK licenses and install SDK packages
         run: |
-          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager | head -n 1)"
           yes | "${SDKMANAGER}" --licenses > /dev/null || true
-          "${SDKMANAGER}" --list_installed || true
           "${SDKMANAGER}" "platform-tools" || true
           "${SDKMANAGER}" "platforms;android-37" || true
           "${SDKMANAGER}" "build-tools;35.0.0" || true
