@@ -29,11 +29,12 @@ jobs:
           SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager | head -n 1)"
           yes | "${SDKMANAGER}" --licenses > /dev/null || true
           "${SDKMANAGER}" "platform-tools" || true
-          "${SDKMANAGER}" "platforms;android-37" || true
+          "${SDKMANAGER}" "platforms;android-35" || true
           "${SDKMANAGER}" "build-tools;35.0.0" || true
 
       - name: Build Debug APK
         run: |
+          sed -i 's/compileSdk = 37/compileSdk = 35/' build.gradle
           if [ -f gradlew ]; then
             chmod +x gradlew
             ./gradlew assembleDebug --no-daemon --stacktrace
